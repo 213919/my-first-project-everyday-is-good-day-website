@@ -27,7 +27,7 @@ jobs:
         id: audit
         run: |
           set +e
-          python3 seo-healthcheck.py > report.txt
+          python3 tools/seo-healthcheck.py > report.txt
           code=$?
           set -e
           cat report.txt

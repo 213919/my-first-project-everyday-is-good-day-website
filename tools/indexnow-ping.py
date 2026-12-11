@@ -5,9 +5,9 @@
 搜尋引擎共用同一個端點），讓它們立即重新抓取，不必等待被動排程爬取。
 
 用法：
-  python3 indexnow-ping.py changed   # 只提交本次 git push 變動的 .html 頁面
+  python3 tools/indexnow-ping.py changed   # 只提交本次 git push 變動的 .html 頁面
                                       # （從環境變數 CHANGED_FILES 讀取，換行分隔）
-  python3 indexnow-ping.py all       # 提交 sitemap.xml 裡的全部網址（第一次設定
+  python3 tools/indexnow-ping.py all       # 提交 sitemap.xml 裡的全部網址（第一次設定
                                       # 或想請搜尋引擎整站重新抓取時使用）
 """
 import json

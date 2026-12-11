@@ -3,7 +3,7 @@
 """
 日日好日商務中心 — 全站 SEO 健檢腳本
 每兩週自動執行，逐頁檢查 SEO 關鍵指標並輸出待改清單。
-用法：python3 seo-healthcheck.py
+用法：python3 tools/seo-healthcheck.py
 """
 import re, glob, urllib.parse
 

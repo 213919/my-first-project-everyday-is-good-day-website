@@ -47,8 +47,8 @@ jobs:
 
       - name: 提交 IndexNow（push：僅本次變動頁面）
         if: github.event_name == 'push'
-        run: python3 indexnow-ping.py changed
+        run: python3 tools/indexnow-ping.py changed
 
       - name: 提交 IndexNow（手動觸發）
         if: github.event_name == 'workflow_dispatch'
-        run: python3 indexnow-ping.py "${{ github.event.inputs.mode }}"
+        run: python3 tools/indexnow-ping.py "${{ github.event.inputs.mode }}"
