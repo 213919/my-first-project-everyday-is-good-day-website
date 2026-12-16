@@ -13,3 +13,21 @@
 .faq-jump-panel a{padding:13px 20px;font-size:.88rem;font-weight:600;color:var(--brand);border-bottom:1px solid var(--border-lt);transition:background .16s}
 .faq-jump-panel a:last-child{border-bottom:none}
 .faq-jump-panel a:hover{background:var(--off-white)}
+/* answer-first blocks, structured summaries, footer tap targets */
+.quick-answer{margin:0 0 26px;padding:16px 20px;background:#F6EFE3;border:1px solid #E3D6BF;border-left:3px solid #C6A15B;border-radius:8px}
+.quick-answer b{display:block;font-size:.8rem;letter-spacing:.14em;color:#1E3A32;margin-bottom:4px}
+.quick-answer p{margin:0;color:#2B2620;line-height:1.85}
+.key-points{margin:28px 0}
+.key-points h3{margin:0 0 12px}
+.key-points .tw{overflow-x:auto}
+.key-points table{width:100%;border-collapse:collapse;font-size:.93rem;background:#FFFEFA;border:1px solid #E3D6BF}
+.key-points th,.key-points td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid #E3D6BF;line-height:1.7}
+.key-points thead th{background:#F6EFE3;color:#1E3A32;font-weight:700;white-space:nowrap}
+.key-points tbody th{color:#1E3A32;font-weight:700;white-space:nowrap}
+.key-points ol{margin:0;padding:0;list-style:none;counter-reset:kp}
+.key-points ol li{counter-increment:kp;position:relative;padding:10px 14px 10px 52px;margin-bottom:8px;background:#FFFEFA;border:1px solid #E3D6BF;border-radius:8px;line-height:1.75}
+.key-points ol li::before{content:counter(kp);position:absolute;left:14px;top:10px;width:26px;height:26px;border-radius:50%;background:#1E3A32;color:#FAF7F0;font-weight:700;font-size:.85rem;display:grid;place-items:center}
+.f-col ul{gap:0}
+.f-col ul a{display:inline-block;padding:8px 0}
+.f-col li{padding:2px 0}
+.footer-bottom a{display:inline-block;padding:8px 4px}
