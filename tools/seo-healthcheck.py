@@ -30,6 +30,8 @@ def normalize(href):
 def main():
     existing = set(glob.glob('*.html'))
     files = [f for f in sorted(glob.glob('*.html')) if f not in UTILITY]
+    # 不收錄的內部頁（meta robots noindex，例如給會計師填寫的確認表）不列入健檢
+    files = [f for f in files if not re.search(r'<meta[^>]+name="robots"[^>]+noindex', open(f, encoding='utf-8').read())]
 
     issues = {}
     def add(f, sev, msg): issues.setdefault(f, []).append((sev, msg))
