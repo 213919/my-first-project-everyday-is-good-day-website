@@ -609,5 +609,31 @@ body>footer [class*="soc"] a{background:transparent!important;border:1px solid r
 :is(#_,.hero-visual.mascot){padding:0!important;min-height:0!important;background:#F6EFE3!important;display:block!important}
 :is(#_,.hero-visual.mascot)::before{display:none}
 .hero-visual.mascot svg{display:block;width:100%;height:auto;position:static}
-</style></body>
+</style><style id="drawer-css">
+@media (max-width:900px){
+#mobileMenu{display:block!important;position:fixed!important;top:0!important;bottom:0!important;right:0!important;left:auto!important;width:min(86vw,340px)!important;max-height:none!important;height:auto!important;margin:0!important;border:0!important;border-left:1px solid rgba(198,161,91,.55)!important;border-radius:0!important;background:#FFFDF9!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:-14px 0 36px rgba(30,58,50,.22)!important;padding:64px 22px calc(32px + env(safe-area-inset-bottom,0px))!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;z-index:2000!important;transform:translateX(104%);visibility:hidden;animation:none!important;transition:transform .28s cubic-bezier(.22,.7,.2,1),visibility 0s linear .28s;touch-action:pan-y}
+#mobileMenu.open{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.22,.7,.2,1),visibility 0s}
+#menuBackdrop{position:fixed;inset:0;background:rgba(30,58,50,.45);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s linear .25s;z-index:1990}
+#menuBackdrop.show{opacity:1;visibility:visible;transition:opacity .25s,visibility 0s}
+.drawer-close{position:absolute;top:12px;right:14px;width:44px;height:44px;border:1px solid #E3D6BF;border-radius:50%;background:#fff;color:#1E3A32;font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+.drawer-close:focus-visible{outline:2px solid #C6A15B;outline-offset:2px}
+}
+@media (min-width:901px){#menuBackdrop,.drawer-close{display:none!important}}
+@media (prefers-reduced-motion:reduce){#mobileMenu,#menuBackdrop{transition:none!important}}
+</style>
+<script id="drawer-js">
+(function(){
+var m=document.getElementById('mobileMenu'),h=document.getElementById('hamburger');if(!m||!h)return;
+var b=document.createElement('div');b.id='menuBackdrop';b.setAttribute('aria-hidden','true');document.body.appendChild(b);
+var x=document.createElement('button');x.type='button';x.className='drawer-close';x.setAttribute('aria-label','關閉選單');x.innerHTML='&times;';m.insertBefore(x,m.firstChild);
+h.setAttribute('aria-expanded','false');h.setAttribute('aria-controls','mobileMenu');
+function sync(){var o=m.classList.contains('open');b.classList.toggle('show',o);h.setAttribute('aria-expanded',o?'true':'false');document.documentElement.style.overflow=o?'hidden':'';if(o)x.focus({preventScroll:true})}
+new MutationObserver(sync).observe(m,{attributes:true,attributeFilter:['class']});
+function close(){if(m.classList.contains('open')){h.click()}}
+b.addEventListener('click',close);x.addEventListener('click',close);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+window.addEventListener('resize',function(){if(window.innerWidth>900&&m.classList.contains('open'))close()});
+})();
+</script>
+</body>
 </html>
