@@ -41,6 +41,16 @@ document.addEventListener('click',function(e){
     page_path:location.pathname
   });
 },{passive:true});
+// Instagram 點擊追蹤：全站任何 instagram.com / ig.me 連結被點擊時回報
+document.addEventListener('click',function(e){
+  var a=e.target.closest?e.target.closest('a[href*="instagram.com"],a[href*="ig.me"]'):null;
+  if(!a)return;
+  gtag('event','ig_click',{
+    link_url:a.getAttribute('href'),
+    link_text:(a.textContent||'').trim().slice(0,40),
+    page_path:location.pathname
+  });
+},{passive:true});
 function loadGtagLib(){
   if(document.getElementById('gtag-lib'))return;
   var s=document.createElement('script');
