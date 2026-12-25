@@ -17,14 +17,15 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
+# Google-Extended 控制 Gemini App 能否引用本站（同時包含模型訓練），2026-12-25 起開放
+User-agent: Google-Extended
+Allow: /
+
 # ── AI 模型訓練爬蟲 — 拒絕將本站內容用於訓練 ──
 User-agent: GPTBot
 Disallow: /
 
 User-agent: ClaudeBot
-Disallow: /
-
-User-agent: Google-Extended
 Disallow: /
 
 User-agent: Applebot-Extended
